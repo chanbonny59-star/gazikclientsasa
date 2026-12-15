@@ -1,0 +1,10 @@
+GazikClient 2.5.6 — chronione mody klienta
+
+Mody dołączone do launchera (pliki JAR z katalogu dist-mod/mods) są automatycznie
+oznaczane jako wymagane składniki GazikClient. Nie można ich wyłączyć ani usunąć
+przez interfejs launchera. Ochrona jest sprawdzana również w procesie głównym,
+więc wywołanie akcji z pominięciem interfejsu także zostanie zablokowane.
+
+Pozostałe mody dodane samodzielnie lub przez Modrinth nadal można normalnie
+włączać, wyłączać i usuwać. To nie jest ochrona przed ręcznym skasowaniem pliku
+bezpośrednio w folderze gry przez użytkownika systemu Windows.

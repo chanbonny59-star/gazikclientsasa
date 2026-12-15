@@ -1,0 +1,20 @@
+GAZIKCLIENT 2.1.5 — NAPRAWA BŁĘDU GITHUB ACTIONS
+
+Przyczyna czerwonego X:
+Workflow miał w actions/setup-node ustawione „cache: npm”, ale w repozytorium
+nie było package-lock.json ani npm-shrinkwrap.json. Setup Node wymaga pliku blokady,
+gdy włączony jest cache npm.
+
+Poprawka:
+- usunięto cache: npm z setup-node, więc npm install może działać bez lockfile;
+- podniesiono actions/setup-java do v5.
+
+AKTUALIZACJA:
+1. Rozpakuj ZIP.
+2. Wejdź do folderu GazikClient-2.1.5.
+3. Wgraj całą jego zawartość do głównego folderu repozytorium GitHub, nadpisując stare pliki.
+4. Sprawdź, czy workflow znajduje się pod .github/workflows/build-windows.yml.
+5. Otwórz Actions i uruchom „Build GazikClient for Windows”.
+6. Pobierz Artifact GazikClient-Windows-2.1.4 (nazwa artifactu w workflow pozostaje bez zmian).
+
+Nie trzeba dodawać żadnych sekretów ani tokenów GitHub do tego workflow.

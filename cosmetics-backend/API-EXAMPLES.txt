@@ -1,0 +1,15 @@
+Przykłady PowerShell (API lokalne)
+
+Rejestracja:
+Invoke-RestMethod -Method Post http://localhost:8787/v1/register `
+  -ContentType 'application/json' `
+  -Body '{"username":"Gracz123","password":"BardzoMocneHaslo123"}'
+
+Lista kosmetyków:
+Invoke-RestMethod http://localhost:8787/v1/cosmetics
+
+Profil gracza:
+Invoke-RestMethod http://localhost:8787/v1/player/Gracz123
+
+Uwaga: token z rejestracji/logowania dodaje się w nagłówku:
+Authorization: Bearer TWOJ_TOKEN

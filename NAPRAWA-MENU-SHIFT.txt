@@ -1,0 +1,17 @@
+GAZIKCLIENT 2.1.1 — POPRAWKA MENU
+
+Ta wersja:
+- otwiera menu zarówno lewym, jak i prawym SHIFT;
+- dołącza Fabric API do plików launchera i kopiuje go do mods;
+- kopiuje wszystkie dołączone pliki JAR do folderu mods przy uruchomieniu profilu Fabric.
+
+AKTUALIZACJA:
+1. Wgraj CAŁĄ zawartość tego projektu do repozytorium, nadpisując stare pliki.
+2. Upewnij się, że plik .github/workflows/build-windows.yml jest w tej ścieżce.
+3. Uruchom Actions -> Build GazikClient for Windows.
+4. Pobierz nowy Artifact i zainstaluj nową wersję.
+5. Uruchom Minecraft profilem Fabric 1.21.4. Po uruchomieniu sprawdź Controls -> Key Binds -> GazikClient.
+   Menu można otworzyć lewym lub prawym SHIFT.
+
+Jeśli menu nadal się nie pojawi, sprawdź log gry .minecraft/logs/latest.log pod kątem
+błędów [Fabric Loader] / gazikclient i prześlij końcówkę logu.

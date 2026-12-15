@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https://mc-heads.net https://crafatar.com; connect-src 'self' https: http://127.0.0.1:3210">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GazikClient</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="accent"></div><div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">G</div><div><b>GAZIKCLIENT</b><small>JAVA LAUNCHER</small></div></div>
+<div class="side-label">MENU</div>
+<button class="nav active" data-page="play">♧ &nbsp; Graj</button>
+<button class="nav" data-page="profiles">▤ &nbsp; Moje profile</button>
+<button class="nav" data-page="modrinth">◇ &nbsp; Mody</button>
+<button class="nav" data-page="cosmetics">♧ &nbsp; Szafka</button>
+<button class="nav" data-page="shop">▣ &nbsp; Sklep</button>
+<button class="nav" data-page="reward">♙ &nbsp; Nagroda</button>
+<button class="nav" data-page="packs">▧ &nbsp; Resource packi</button>
+<button class="nav" data-page="settings">⚙ &nbsp; Ustawienia</button>
+<div class="side-bottom"><span class="dot"></span> Launcher gotowy <small>v1.1.0 · GazikClient</small></div></aside>
+<main class="main">
+<section class="page active home-page" id="page-play">
+<div class="home-grid">
+  <div class="home-center">
+    <section class="world-card">
+      <div class="world-glow"></div><div class="world-sun"></div>
+      <div class="mountains m1"></div><div class="mountains m2"></div>
+      <div class="forest forest-back"></div><div class="ground"></div>
+      <div class="player-name" id="homePlayerName">GazikPlayer</div>
+      <img class="player-skin" id="playerSkin" src="https://mc-heads.net/body/Steve/300" alt="Skin gracza Minecraft" referrerpolicy="no-referrer">
+      <div class="world-caption"><span class="live-dot"></span> GAZIKCLIENT WORLD</div>
+      <div class="world-version"><small>WERSJA GRY</small><b id="versionBadge">1.21.4</b><small id="loaderBadge">FABRIC LOADER</small></div>
+      <div class="play-dock">
+        <div class="profile-chip"><div class="mini-avatar" id="miniAvatar">G</div><div><b id="homeProfileName">Wybierz konto</b><small id="homeProfileMode">Microsoft lub offline</small></div></div>
+        <button id="play" class="play" disabled>▶ &nbsp; GRAJ</button>
+        <div class="quick-stats"><span>RAM <b id="homeRam">4 GB</b></span><span>MODY <b>Automatyczne</b></span><span>WERSJA <b>1.21.4</b></span></div>
+      </div>
+    </section>
+    <div class="home-lower">
+      <section class="panel account home-account"><div class="panel-head"><h3>KONTO GRACZA</h3><span class="status" id="accountStatus">NIEZALOGOWANO</span></div><div class="profile" id="profile"><div class="avatar">?</div><div><b>Wybierz profil</b><small>Microsoft lub offline</small></div></div><div class="login-actions"><button class="btn microsoft" id="msLogin">Zaloguj przez Microsoft</button><div class="offline"><input id="nickname" maxlength="16" placeholder="Nick offline (3–16 znaków)"><button class="btn secondary" id="offlineLogin">Graj offline</button></div><small class="hint">Offline działa tylko na serwerach dopuszczających tryb offline.</small></div></section>
+      <section class="panel settings home-settings"><div class="panel-head"><h3>USTAWIENIA SZYBKIE</h3></div><label>Wersja Minecrafta</label><input id="gameVersion" value="1.21.4" placeholder="np. 1.21.4"><label>Mod loader</label><select id="loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="vanilla">Vanilla (bez modów)</option></select><label for="ram">Pamięć RAM <strong id="ramValue">4 GB</strong></label><input id="ram" type="range" min="2" max="16" step="1" value="4"><div class="range-labels"><span>2 GB</span><span>16 GB</span></div></section>
+    </div>
+    <section class="bottom home-bottom"><div class="launch-state"><b id="launchText">ZALOGUJ SIĘ, ABY GRAĆ</b><small>Minecraft Java Edition · GazikClient</small></div><div class="log-wrap"><div class="log-title">DZIENNIK LAUNCHERA <button id="clearLog">WYCZYŚĆ</button></div><pre id="log">GazikClient uruchomiony. Wybierz metodę logowania.</pre></div></section>
+  </div>
+  <aside class="home-right">
+    <section class="right-account"><div class="right-avatar" id="rightAvatar">?</div><div><b id="rightAccountName">Gość</b><small id="rightAccountMode">Zaloguj się, aby grać</small></div><span>⌄</span></section>
+    <section class="right-panel news-panel"><div class="right-title"><h3>Nowości</h3><span>GAZIKCLIENT</span></div><div class="news-date"><b>01</b><small>NOWE</small></div><div class="news-copy"><b>Witaj w GazikClient!</b><p>Twoje centrum gry Minecraft. Mody, profile i ustawienia w jednym miejscu.</p></div><div class="news-divider"></div><div class="news-copy"><b>Fabric 1.21.4</b><p>Obsługa modów oraz ustawienia pamięci RAM.</p></div></section>
+    <section class="right-panel friends-panel"><div class="right-title"><h3>Znajomi</h3><span>♧</span></div><div class="friends-empty"><div class="friends-icon">♧</div><b>Znajomi</b><p>Lista znajomych będzie synchronizowana po uruchomieniu systemu kont GazikClient.</p><button class="btn mini" id="addFriendLocal">＋ Dodaj znajomego</button><div id="localFriends" class="local-friends"></div><small id="friendsSyncStatus" class="hint">Lista lokalna; po zalogowaniu może synchronizować się z API.</small></div></section>
+    <section class="right-panel launcher-links"><div class="right-title"><h3>Skróty</h3></div><button class="shortcut" data-goto="mods">▣ &nbsp; Zarządzaj modami <span>›</span></button><button class="shortcut" data-goto="packs">▧ &nbsp; Resource packi <span>›</span></button><button class="shortcut" data-goto="settings">⚙ &nbsp; Ustawienia <span>›</span></button></section>
+  </aside>
+</div>
+</section>
+<section class="page" id="page-mods"><header><div><div class="eyebrow">PERSONALIZACJA</div><h1>Mody <em>Minecraft</em></h1><p>Dodawaj pliki .jar do folderu mods wybranej instalacji.</p></div></header><div class="panel"><div class="toolbar"><div><h3>ZAINSTALOWANE MODY</h3><small class="hint">Mody muszą pasować do wersji gry i loadera.</small></div><button class="btn primary" id="addMod">＋ Dodaj mody .jar</button></div><div id="modsList" class="file-list"></div><p class="hint">Uwaga: pluginy Bukkit/Spigot/Paper są przeznaczone na serwery, nie do folderu mods klienta.</p></div></section>
+<section class="page" id="page-modrinth">
+<header><div><div class="eyebrow">OFICJALNY KATALOG MODRINTH</div><h1>Modyfikacje <em>Modrinth</em></h1><p>Instaluj mody, texture packi, shadery i pakiety danych.</p></div></header>
+<div class="panel">
+  <div class="modrinth-search">
+    <select id="mrType" aria-label="Typ dodatku">
+      <option value="mods">Mody (Fabric / Forge / NeoForge)</option>
+      <option value="plugins">Pluginy serwerowe (Paper / Spigot)</option>
+      <option value="resourcepacks">Texture / Resource packi</option>
+      <option value="shaders">Shadery</option>
+      <option value="datapacks">Datapacki</option>
+    </select>
+    <input id="mrQuery" placeholder="Wpisz nazwę, np. Sodium, Iris, Faithful...">
+    <button class="btn primary" id="mrSearch">Szukaj w Modrinth</button>
+  </div>
+  <div class="mr-filters"><span>Minecraft: <b id="mrGameVersion">1.21.4</b></span><span>Loader: <b id="mrLoader">Fabric</b></span><small>Wyniki są filtrowane pod wybraną wersję gry.</small></div>
+  <div id="mrResults" class="mr-results"><p class="empty">Wpisz nazwę dodatku i kliknij „Szukaj w Modrinth”.</p></div>
+  <p class="hint">Pluginy są pobierane do folderu server-files/plugins (dla własnego serwera Paper/Spigot), a datapacki do server-files/datapacks. Nie są instalowane jako mody klienta. Shadery wymagają Iris lub innego zgodnego dodatku.</p>
+</div>
+</section>
+<section class="page" id="page-packs"><header><div><div class="eyebrow">WYGLĄD GRY</div><h1>Resource <em>packi</em></h1><p>Instaluj paczki tekstur i shader packi.</p></div></header><div class="columns"><div class="panel"><div class="toolbar"><h3>TEXTURE / RESOURCE PACKI</h3><button class="btn primary" id="addPack">＋ Dodaj paczkę</button></div><div id="packsList" class="file-list"></div><small class="hint">Pliki ZIP trafiają do resourcepacks. W grze aktywuj je w Opcje → Pakiety zasobów.</small></div><div class="panel"><div class="toolbar"><h3>SHADER PACKI</h3><button class="btn primary" id="addShader">＋ Dodaj shader</button></div><div id="shadersList" class="file-list"></div><small class="hint">Shadery wymagają zgodnego loadera/moda, np. Iris lub OptiFine.</small></div></div></section>
+<section class="page" id="page-cosmetics">
+<header><div><div class="eyebrow">GAZIKCLIENT STYLE</div><h1>Twoje <em>kosmetyki</em></h1><p>Zarządzaj szafką i wyposażeniem. Wybrane elementy zapisują się lokalnie.</p></div></header>
+<div class="api-account-bar panel">
+ <div><b id="apiAccountTitle">KONTO GAZIKCLIENT</b><small id="apiAccountStatus">Serwer kont uruchamia się automatycznie.</small></div>
+ <div class="api-account-actions">
+  
+  <button class="btn secondary" id="apiRegister">Utwórz konto</button>
+  <button class="btn primary" id="apiLogin">Zaloguj</button>
+  <button class="btn mini" id="apiLogout" hidden>Wyloguj</button>
+ </div>
+</div>
+<div class="cos-shop">
+ <aside class="cos-categories">
+  <h3>KATEGORIE</h3>
+  <button class="cos-category active" data-cos-category="all">✦ Wszystkie</button>
+  <button class="cos-category" data-cos-category="hat">♧ Czapki</button>
+  <button class="cos-category" data-cos-category="cape">▤ Peleryny</button>
+  <button class="cos-category" data-cos-category="pet">♧ Pety</button>
+  <button class="cos-category" data-cos-category="boots">◇ Buty</button>
+ </aside>
+ <div class="cos-shop-main">
+  <div class="cos-shop-top"><div><h2 id="cosCategoryTitle">Wszystkie kosmetyki</h2><p>Wybierz element i kliknij „Załóż”.</p></div><span class="cos-equipped-count" id="cosEquippedCount">0 ZAŁOŻONYCH</span></div>
+  <div class="cos-grid" id="cosmeticCatalog"></div>
+  <div class="cos-equipped-panel"><div><b>AKTUALNIE ZAŁOŻONE</b><span id="cosEquippedSummary">Brak kosmetyków</span></div><button class="btn secondary" id="cosClearAll">Zdejmij wszystko</button></div>
+  <p class="hint" id="cosSyncHint">Bez logowania wyposażenie jest lokalne. Po podłączeniu API zapisuje się na koncie GazikClient. Widoczność w grze wymaga moda z rendererem 3D.</p>
+ </div>
+</div></section>
+<section class="page" id="page-versions"><header><div><div class="eyebrow">PROFILE GRY</div><h1>Wersje i <em>instalacje</em></h1><p>Każda wersja korzysta z osobnego katalogu versions.</p></div></header><div class="panel"><div class="toolbar"><h3>POBRANE INSTALACJE</h3><button class="btn secondary" id="refreshVersions">Odśwież</button></div><div id="versionsList" class="file-list"></div><p class="hint">Wybierz wersję Minecrafta i loader na ekranie Graj. Instalacja pobierze się podczas pierwszego uruchomienia.</p></div></section>
+<section class="page" id="page-settings"><header><div><div class="eyebrow">KONFIGURACJA</div><h1>Ustawienia <em>launchera</em></h1><p>Folder danych i pomoc.</p></div></header><div class="panel"><h3>FOLDER GRY</h3><p class="path" id="gamePath">Folder danych GazikClient</p><button class="btn primary" id="openFolder">Otwórz folder gry</button><div class="divider"></div><h3>WAŻNE INFORMACJE</h3><p class="hint">Java: launcher automatycznie pobierze prywatną Javę, jeśli nie znajdzie odpowiedniej wersji. Microsoft: konto musi posiadać Minecraft Java Edition. Profile offline działają wyłącznie na serwerach offline-mode.</p><p class="hint">Mody: pliki .jar. Resource packi: .zip. Pluginy serwerowe nie są modami klienta.</p></div></section>
+<section class="page" id="page-profiles">
+<header class="page-toolbar"><div><div class="eyebrow">TWOJE INSTALACJE</div><h1>Moje <em>profile</em></h1><p>Zarządzaj osobnymi konfiguracjami Minecrafta.</p></div><button class="btn primary" id="newProfile">＋ Nowy profil</button></header>
+<div class="profile-tools"><input id="profileSearch" placeholder="Szukaj profilu"><button class="btn secondary" id="refreshProfileCards">⟳ Odśwież</button></div>
+<div class="profile-grid" id="profileCards"></div>
+</section>
+<section class="page" id="page-shop">
+<header><div class="eyebrow">GAZIKCLIENT COSMETICS</div><h1>Sklep</h1><p>Katalog kosmetyków i dodatków do postaci.</p></header>
+<div class="shop-grid" id="shopCatalog"><p class="hint">Zaloguj się do konta GazikClient, aby wczytać sklep.</p></div><p class="hint">Zakupy wykorzystują testowe monety GazikClient. To nie są płatności prawdziwymi pieniędzmi.</p>
+</section>
+<section class="page" id="page-reward">
+<header><div class="eyebrow">NAGRODY GAZIKCLIENT</div><h1>Odbierz darmowe <em>kosmetyki!</em></h1><p>Dołącz do społeczności i odbierz nagrodę.</p></header>
+<div class="reward-card panel"><div class="reward-icon">🎁</div><h2>Odbierz darmowe kosmetyki!</h2><div class="reward-step"><b>1</b><div><strong>Dołącz na Discorda</strong><p>Otwórz serwer społeczności GazikClient.</p><button class="btn discord" id="rewardDiscord">Dołącz na Discord ↗</button></div></div><div class="reward-step"><b>2</b><div><strong>Wpisz swój nick z Minecrafta</strong><p>Na kanale odbioru nagród wpisz swój nick.</p><span class="reward-channel">#odbierz-nagrode</span></div></div><small class="hint">Odbiór nagrody wymaga aktywnego serwera Discord i ręcznej weryfikacji.</small></div>
+</section>
+<footer><span>GAZIKCLIENT © 2026</span><span>Nieoficjalny launcher · Niepowiązany z Mojang/Microsoft</span></footer>
+</main></div><script src="renderer.js"></script></body></html>

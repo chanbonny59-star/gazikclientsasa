@@ -1,0 +1,23 @@
+KONFIGURACJA API GAZIKCLIENT
+
+1. Uruchom backend:
+   cd gazikclient-backend
+   node server.js
+
+2. Launcher lokalnie domyślnie łączy się z http://127.0.0.1:8787.
+   Jeśli serwer jest na innej maszynie, kliknij w Szafce „Adres API” i wpisz
+   publiczny adres HTTPS.
+
+3. Aby mod Fabric łączył się z tym samym serwerem, utwórz plik:
+   .minecraft/config/gazikclient-api.txt
+   i wpisz w nim dokładnie ten sam adres API (bez ukośnika na końcu).
+
+4. Wymagany jest backend dostępny dla wszystkich graczy przez HTTPS.
+   Adres localhost działa wyłącznie na komputerze, na którym działa backend.
+
+WAŻNE:
+- Aktualny mod synchronizuje JSON wyposażenia, ale wciąż nie ma rendererów 3D.
+  Kosmetyki nie pojawią się na modelach graczy, dopóki renderer nie zostanie
+  zaimplementowany i przetestowany.
+- Backend w paczce jest starterem do wdrożenia, nie gotową publiczną usługą.
+- Sklep używa wirtualnych monet; nie obsługuje płatności prawdziwymi pieniędzmi.

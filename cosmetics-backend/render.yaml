@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: gazikclient-cosmetics
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: gazikclient-cosmetics-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: GAZIK_SECRET
+        generateValue: true
+      - key: GAZIK_DATA_DIR
+        value: /opt/render/project/src/data

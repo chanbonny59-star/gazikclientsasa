@@ -1,0 +1,22 @@
+GAZIKCLIENT 2.1.3 — NAPRAWA BRAKU MODÓW
+
+Na zrzucie folderu minecraft/mods widać tylko fabric-language-kotlin. Brakuje:
+- GazikClient-Mod.jar
+- Fabric API JAR
+
+Ta wersja:
+- sprawdza kilka możliwych lokalizacji zasobów launchera;
+- kopiuje do folderu gry wszystkie dołączone JAR-y;
+- sprawdza, czy GazikClient i Fabric API faktycznie są w folderze mods;
+- zatrzymuje start z czytelnym komunikatem, jeżeli któregoś pliku brakuje;
+- workflow GitHub Actions kompiluje mod i Fabric API, sprawdza pliki przed budowaniem EXE.
+
+AKTUALIZACJA:
+1. Zastąp pliki repozytorium zawartością tego ZIP-a.
+2. W GitHub otwórz Actions i uruchom „Build GazikClient for Windows”.
+3. Poczekaj na zielony status.
+4. Pobierz artifact „GazikClient-Windows-2.1.3”.
+5. Zainstaluj nowy EXE i uruchom Minecraft profilem Fabric 1.21.4.
+6. Otwórz folder gry z launchera -> mods. Powinny być tam GazikClient-Mod.jar i fabric-api-....jar.
+
+Jeśli workflow zakończy się czerwonym X, otwórz krok „Prepare bundled mods” i prześlij jego błąd.

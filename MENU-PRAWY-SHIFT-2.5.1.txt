@@ -1,0 +1,18 @@
+GAZIKCLIENT 2.5.1 — MENU POD PRAWYM SHIFTEM
+
+W tej aktualizacji zmieniono ekran otwierany klawiszem RIGHT SHIFT:
+- kompaktowy panel na środku ekranu, inspirowany układem z przesłanego zrzutu Fire Client;
+- ciemne, przyciemnione tło i pomarańczowe akcenty GazikClient;
+- przyciski Konfiguracja, HUD-y, Tekst, TAB i Znajomi;
+- przełączniki FPS, koordynatów, Keystrokes, Ping, Armor Status, Low Fire, Low Shield i Toggle Sprint;
+- widoczne podglądy HUD można przeciągać myszką od razu po otwarciu menu — bez osobnego trybu edycji;
+- pozycje HUD zapisują się w konfiguracji.
+
+Sterowanie:
+- RIGHT SHIFT — otwórz/zamknij menu;
+- mysz — klikaj zakładki i przeciągaj widoczne elementy HUD;
+- ESC / Zamknij — zamknij menu.
+
+Uwaga: to aktualizacja kodu moda Fabric, nie gotowy plik EXE ani JAR.
+Aby uzyskać JAR, zbuduj projekt gazikclient-fabric-mod przez Gradle z Java 21.
+Nie wszystkie funkcje TAB/Znajomi mają jeszcze implementację — te zakładki są oznaczone jako w przygotowaniu.

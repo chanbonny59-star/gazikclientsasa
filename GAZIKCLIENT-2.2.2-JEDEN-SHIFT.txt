@@ -1,0 +1,16 @@
+GAZIKCLIENT 2.2.2 — JEDNO MENU POD PRAWYM SHIFTem
+
+Od teraz wszystkie menu klienta otwiera PRAWY SHIFT:
+- ekran główny z przyciskami Konfiguracja, HUD-y, Tekst, TAB i Znajomi;
+- HUD-y: FPS Counter, Coordinates, Keystrokes;
+- Tekst: Low Fire, Low Shield, Toggle Sprint.
+
+Lewy Shift nie otwiera już osobnego menu. Klasyczny ekran przełączników nie jest
+oddzielnie przypisany do klawisza — odpowiednie opcje są dostępne w zakładkach
+jednego menu pod prawym Shiftem.
+
+Aktualizacja:
+1. Rozpakuj ZIP.
+2. Wgraj całą zawartość folderu GazikClient-2.2.2 do repozytorium GitHub, nadpisując stare pliki.
+3. Uruchom Actions → Build GazikClient for Windows.
+4. Pobierz Artifact GazikClient-Windows-2.2.2.

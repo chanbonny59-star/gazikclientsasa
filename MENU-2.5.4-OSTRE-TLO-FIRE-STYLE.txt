@@ -1,0 +1,11 @@
+GAZIKCLIENT 2.5.4 — MENU BEZ ROZMYCIA
+
+Poprawka dotyczy menu otwieranego prawym Shiftem w grze.
+- Usunięto wywołanie renderBackground(), które nakładało minecraftowy blur.
+- Świat gry pozostaje ostry i widoczny pod menu.
+- Zostawiono delikatne przyciemnienie tła i czerwony akcent GazikClient.
+- Usunięto ozdobne znaki z etykiet przycisków, które mogły nie renderować się poprawnie w foncie Minecrafta.
+
+FPS: menu nie może samo podnieść limitu FPS. Jeśli licznik zatrzymuje się w okolicy 165, sprawdź w Minecraft: Ustawienia wideo > Maksymalna liczba klatek = Bez limitu oraz VSync = Wył. Sprawdź też limit FPS w sterowniku GPU i nakładkach. 4 GB RAM nie gwarantuje określonej liczby FPS.
+
+Budowanie moda: uruchom workflow .github/workflows/build-fabric-mod.yml i pobierz artefakt JAR. Podmień stary GazikClient-Mod.jar w folderze mods.

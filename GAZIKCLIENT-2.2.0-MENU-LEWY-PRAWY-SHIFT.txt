@@ -1,0 +1,22 @@
+GAZIKCLIENT 2.2.0 — DWA ODDZIELNE MENU
+
+LEWY SHIFT:
+- otwiera nowe, kompaktowe menu GazikClient w stylu z przesłanego zrzutu:
+  ciemny panel, pomarańczowy pasek, przyciski Konfiguracja, HUD-y, Tekst, TAB i Znajomi;
+- sekcja HUD-y pozwala przełączać FPS, Coordinates i Keystrokes;
+- sekcja Tekst i efekty pozwala przełączać Low Fire, Low Shield i Toggle Sprint.
+
+PRAWY SHIFT:
+- otwiera dotychczasowe klasyczne menu z przełącznikami.
+
+Poprawiono również obsługę klawiszy: usunięto równoległe odpytywanie GLFW,
+które mogło powodować podwójne przełączenie ekranu po jednym naciśnięciu.
+
+AKTUALIZACJA:
+1. Wgraj całą zawartość folderu GazikClient-2.1.5 z tego ZIP-a do repozytorium GitHub, nadpisując stare pliki.
+2. Uruchom Actions → Build GazikClient for Windows.
+3. Pobierz Artifact GazikClient-Windows-2.2.0.
+4. Zainstaluj nowy GazikClient-Setup.exe.
+5. W grze sprawdź osobno LEWY SHIFT i PRAWY SHIFT.
+
+To jest kod źródłowy projektu do zbudowania przez GitHub Actions; ZIP nie jest gotowym EXE.

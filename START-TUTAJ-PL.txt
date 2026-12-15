@@ -1,0 +1,72 @@
+GAZIKCLIENT 2.5.7 — PAKIET ALL-IN-ONE
+=====================================
+
+W PACZCE:
+1. Launcher Windows (Electron) — src/, package.json, URUCHOM_DEV.bat,
+   ZBUDUJ_EXE.bat.
+2. Mod Fabric dla Minecraft Java 1.21.4 — gazikclient-fabric-mod/.
+3. Backend kosmetyków — cosmetics-backend/ (Node.js, konfiguracja Render).
+4. Workflow GitHub Actions — .github/workflows/ do budowania projektu/moda.
+5. Pliki opisowe i funkcje z wydania 2.5.6, w tym ochrona modów klienta.
+
+WAŻNE — TO JEST PROJEKT ŹRÓDŁOWY, NIE GOTOWY PLIK EXE ANI GOTOWY JAR.
+W tym środowisku nie zbudowano ani nie przetestowano Windows EXE i Fabric JAR.
+Nie uruchamiaj tego jako gotowej aplikacji przez dwuklik w plik .js.
+
+JAK ZBUDOWAĆ LAUNCHER EXE NA WINDOWS:
+1. Zainstaluj Node.js LTS (zalecana wersja 22).
+2. Rozpakuj ZIP do zwykłego folderu, np. C:\GazikClient.
+3. Uruchom ZBUDUJ_EXE.bat.
+4. Po udanym buildzie pliki znajdziesz w folderze release\.
+   Zależności i pliki gry pobierają się przez internet.
+
+JAK ZBUDOWAĆ MOD FABRIC:
+1. Otwórz folder gazikclient-fabric-mod.
+2. Zainstaluj JDK 21.
+3. Uruchom gradlew.bat build (jeśli wrapper jest obecny) lub zbuduj projekt
+   Gradle na Windows.
+4. JAR pojawi się w gazikclient-fabric-mod/build/libs/.
+5. Włóż JAR do folderu mods używanego przez profil Fabric 1.21.4.
+
+JAK WDROŻYĆ BACKEND KOSMETYKÓW:
+1. Wgraj zawartość folderu cosmetics-backend do repozytorium GitHub.
+2. W Render wybierz New -> Blueprint i wskaż repozytorium.
+3. Zatwierdź konfigurację render.yaml; Render wygeneruje GAZIK_SECRET
+   i skonfiguruje trwały dysk.
+4. Skopiuj publiczny adres HTTPS usługi i sprawdź /health.
+5. Adres backendu trzeba następnie skonfigurować w modzie Fabric.
+
+OGRANICZENIA KOSMETYKÓW:
+Backend przechowuje i udostępnia profile/wyposażenie. Sam backend nie renderuje
+modeli w Minecraft. W modzie z tej paczki jest synchronizacja danych, ale nie ma
+kompletnego, przetestowanego renderowania 3D czapek, peleryn, petów i butów.
+Dlatego nie obiecujemy, że po wdrożeniu hostingu kosmetyki od razu zobaczą inni.
+Do tego potrzebny jest jeszcze renderer Fabric, poprawne powiązanie konta z
+właścicielem nicku oraz test na dwóch klientach.
+
+OCHRONA MODÓW:
+Mody dołączone do klienta są oznaczane jako chronione przed wyłączeniem/usunięciem
+z poziomu launchera. Nie jest to ochrona przed ręcznym skasowaniem pliku w Windows.
+
+KONTA:
+Logowanie Microsoft wymaga konta Microsoft posiadającego Minecraft Java.
+Profil offline nie daje dostępu do serwerów wymagających autoryzacji premium.
+
+FPS:
+Launcher i ustawienie RAM nie gwarantują konkretnej liczby FPS. Wynik zależy
+od procesora, karty graficznej, sterowników, render distance, shaderów i modów.
+Nie można uczciwie zagwarantować 2000 FPS ani porównywalnego wyniku z Fire Client.
+
+BEZPIECZEŃSTWO:
+Nie publikuj GAZIK_SECRET, tokenów Microsoft ani haseł. Nie umieszczaj sekretów
+w publicznym repozytorium. Hosting może być płatny — sprawdź cennik Render.
+
+\nGAZIKCLIENT 2.5.8 — KOSMETYKI W LAUNCHERZE\n
+Dodano ekran Kosmetyki: konto GazikClient (rejestracja/logowanie), katalog, kategorie
+czapki/peleryny/pety/buty oraz zapisywanie wyposażenia przez API.
+Aby konta i wyposażenie synchronizowały się między komputerami, trzeba wdrożyć
+cosmetics-backend na publicznym hostingu HTTPS i wkleić jego adres w ekranie Kosmetyki.
+Backend lokalny nie zapewnia synchronizacji między graczami.
+WAŻNE: ta wersja zapisuje i odczytuje wyposażenie z backendu, ale nie zawiera jeszcze
+rendererów modeli 3D w Fabric. Nie obiecujemy widoczności kosmetyków na postaciach
+w Minecraft do czasu dodania i przetestowania rendererów w grze.

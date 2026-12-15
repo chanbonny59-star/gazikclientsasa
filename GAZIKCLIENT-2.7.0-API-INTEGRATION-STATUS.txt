@@ -1,0 +1,35 @@
+GAZIKCLIENT 2.7.0 — API I SYNCHRONIZACJA
+
+W tej wersji dodano:
+- backend Node.js bez zewnętrznych bibliotek;
+- rejestrację konta GazikClient (hasło przechowywane jako hash scrypt + salt);
+- logowanie i token sesji zapisywany w katalogu danych Electron;
+- publiczny endpoint profilu Minecraft z aktualnym wyposażeniem;
+- synchronizację wyposażenia z kontem;
+- listę znajomych powiązaną z kontami GazikClient;
+- katalog sklepu i zakup za wirtualne monety;
+- integrację launchera z API oraz ustawianie adresu API;
+- konfigurację moda Fabric przez plik .minecraft/config/gazikclient-api.txt;
+- Dockerfile i docker-compose dla backendu.
+
+TESTY W TYM ŚRODOWISKU:
+- node --check: src/renderer.js, src/main.js, src/preload.js, backend/server.js — OK.
+- test HTTP backendu: health 200, rejestracja 201, zapis wyposażenia 200,
+  publiczny profil 200, katalog sklepu 12 pozycji — OK.
+
+WYMAGANE WDROŻENIE:
+- uruchomić backend i wystawić go publicznie przez HTTPS;
+- wpisać publiczny adres API w launcherze (Szafka > Adres API);
+- wpisać ten sam adres w .minecraft/config/gazikclient-api.txt;
+- każdy gracz, który ma widzieć profile, musi używać klienta z modem GazikClient.
+
+NIEZROBIONE / NIEPOTWIERDZONE:
+- płatności prawdziwymi pieniędzmi (sklep działa wyłącznie na wirtualnych monetach);
+- weryfikacja e-mail, reset hasła, panel administratora, limity logowania i produkcyjny audyt bezpieczeństwa;
+- renderer 3D czapek, peleryn, petów i butów w Minecraft — nadal nie ma gotowego kodu renderera,
+  więc nie obiecujemy, że kosmetyki są już widoczne na modelach graczy;
+- kompilacja JAR i test w uruchomionym Minecraft 1.21.4;
+- build EXE i test na Windows.
+
+Backend jest starterem do wdrożenia i nie powinien być wystawiany do publicznego internetu
+bez HTTPS reverse proxy oraz dodatkowego hardeningu.

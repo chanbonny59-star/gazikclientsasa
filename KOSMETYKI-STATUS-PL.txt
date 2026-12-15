@@ -1,0 +1,25 @@
+GAZIKCLIENT 2.5.0 — KOSMETYKI WSPÓLNE
+
+W tym pakiecie połączono backend kosmetyków z projektem launchera i dodano do moda
+Fabric klienta synchronizację publicznych profili graczy po nicku Minecraft.
+
+CO DZIAŁA W KODZIE:
+- backend: konta, katalog kosmetyków, zapis wyposażenia;
+- endpoint łączenia konta GazikClient z nickiem Minecraft;
+- mod Fabric: cykliczne pobieranie wyposażenia graczy z API i cache profili;
+- profile są publiczne, więc każdy klient może je odczytać.
+
+CZEGO BRAKUJE DO PEŁNEGO EFEKTU W GRZE:
+- rendererów modeli 3D dla czapki, peleryny, peta i butów;
+- ustawienia prawdziwego publicznego adresu HTTPS API;
+- zbudowania i przetestowania JAR moda oraz nowego instalatora EXE.
+
+Nie będę udawać, że kosmetyki już renderują się na postaciach: synchronizacja danych
+jest przygotowana, ale modele 3D nie są jeszcze gotowe.
+
+KROK WDROŻENIA:
+1. Wdróż folder cosmetics-backend na VPS/hostingu Node.js z HTTPS.
+2. Ustaw GAZIK_SECRET jako długi losowy sekret.
+3. W CosmeticSync.java wpisz publiczny adres API (https://...).
+4. Zbuduj mod Fabric dla MC 1.21.4 / Java 21 i dołącz jego JAR do launchera.
+5. Dodaj renderer 3D i przetestuj na dwóch kontach jednocześnie.

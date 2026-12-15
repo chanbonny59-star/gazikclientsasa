@@ -1,0 +1,17 @@
+GAZIKCLIENT 2.1.6 — AUTOMATYCZNA INSTALACJA MODÓW
+
+W tej wersji:
+- wbudowane JAR-y są kopiowane do %APPDATA%\gazikclient-launcher\minecraft\mods przy każdym uruchomieniu launchera;
+- przed każdym uruchomieniem Minecraft Fabric pliki są ponownie kopiowane/odświeżane;
+- nie trzeba ręcznie wyodrębniać ani kopiować folderu mods z ZIP-a;
+- GitHub Actions sprawdza, czy pliki JAR znalazły się również w zasobach gotowej aplikacji Electron.
+
+AKTUALIZACJA:
+1. Wgraj całą zawartość folderu GazikClient-2.1.5 z tego ZIP-a do repozytorium (nadpisz stare pliki).
+2. Uruchom Actions → Build GazikClient for Windows.
+3. Pobierz Artifact GazikClient-Windows-2.1.6.
+4. Zainstaluj nowy GazikClient-Setup.exe i uruchom launcher.
+5. Otwórz folder gry → mods. Launcher powinien sam umieścić tam GazikClient-Mod.jar oraz Fabric API.
+
+W workflow jest dodatkowy krok „Verify mods are embedded in installed app resources”.
+Jeśli krok jest zielony, pliki JAR zostały dołączone do aplikacji. Jeśli czerwony, prześlij jego log.

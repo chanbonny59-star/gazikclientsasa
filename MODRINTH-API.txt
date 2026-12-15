@@ -1,0 +1,5 @@
+GazikClient korzysta z publicznego Modrinth API v2.
+Dokumentacja: https://docs.modrinth.com/api/
+Wyszukiwanie: GET https://api.modrinth.com/v2/search
+Wersje projektu: GET https://api.modrinth.com/v2/project/{id}/version
+Pobieranie plików: adres CDN zwracany przez API.

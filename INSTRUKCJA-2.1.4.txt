@@ -1,0 +1,25 @@
+GAZIKCLIENT 2.1.4 — PEŁNY ARTIFACT Z MODAMI
+
+Poprawka workflow:
+- buduje GazikClient Fabric mod;
+- pobiera Fabric API dla Minecraft 1.21.4;
+- sprawdza oba pliki JAR;
+- buduje launcher EXE;
+- tworzy jeden folder artifact zawierający GazikClient-Setup.exe i folder mods;
+- sprawdza zawartość przed wysłaniem Artifactu. Jeśli brakuje JAR lub EXE, workflow kończy się błędem.
+
+JAK ZAKTUALIZOWAĆ:
+1. Rozpakuj ZIP.
+2. Wgraj CAŁĄ zawartość folderu GazikClient-2.1.4 do repozytorium GitHub, nadpisując stare pliki.
+   Plik workflow ma być dokładnie w .github/workflows/build-windows.yml.
+3. Wejdź w Actions i uruchom „Build GazikClient for Windows”.
+4. Po zielonym wyniku pobierz Artifact „GazikClient-Windows-2.1.4”.
+5. Po rozpakowaniu powinny być:
+   - GazikClient-Setup.exe
+   - mods/GazikClient-Mod.jar
+   - mods/fabric-api-....jar
+6. Zainstaluj EXE. Jeśli launcher nie skopiuje modów automatycznie, skopiuj pliki JAR z folderu mods do:
+   %APPDATA%\gazikclient-launcher\minecraft\mods
+
+Jeżeli workflow jest czerwony, otwórz krok „Prepare and verify bundled mods” albo
+„Assemble and verify download package” i prześlij komunikat błędu.

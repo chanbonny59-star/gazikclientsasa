@@ -1,0 +1,13 @@
+services:
+  gazikclient-api:
+    build: .
+    container_name: gazikclient-api
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      GAZIK_DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8787:8787"

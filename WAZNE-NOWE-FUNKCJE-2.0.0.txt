@@ -1,0 +1,26 @@
+GAZIKCLIENT 2.0.0 — NOWE FUNKCJE
+
+AUTOMATYCZNA JAVA:
+- Przy pierwszym uruchomieniu launcher sprawdza odpowiednią wersję Javy.
+- Minecraft 1.21.4 używa Java 21; starsze wersje wybierają Java 17 lub 8.
+- Jeśli odpowiedniej Javy nie ma, GazikClient pobiera prywatne środowisko Eclipse Temurin do katalogu danych launchera.
+- Automatyczne pobieranie środowiska jest obecnie przygotowane dla Windows 64-bit. Wymaga internetu przy pierwszym pobraniu.
+
+MODRINTH:
+- Nowa zakładka Modrinth pozwala wyszukiwać i pobierać mody, pluginy serwerowe, resource packi, shadery i datapacki.
+- Mody są filtrowane po wybranej wersji Minecrafta i loaderze.
+- Resource packi trafiają do resourcepacks, shadery do shaderpacks.
+- Pluginy trafiają do server-files/plugins — to pliki dla własnego serwera Paper/Spigot/Purpur, nie do klienta Minecraft.
+- Datapacki trafiają do server-files/datapacks. Aby użyć ich w świecie, skopiuj ZIP do folderu datapacks konkretnego świata.
+- Pobieranie odbywa się z publicznego API Modrinth. Launcher nie hostuje tych plików.
+
+BUDOWANIE:
+- W repozytorium GitHub plik workflow musi być pod ścieżką .github/workflows/build-windows.yml.
+- Workflow uruchamia npm install oraz npm run dist:win -- --publish never.
+- Gotowe pliki EXE są udostępniane jako artifact GazikClient-Windows w Actions.
+- Wymagany Node.js 22 na runnerze GitHub Actions.
+
+WAŻNE:
+- To nie jest oficjalny produkt Mojang, Microsoft ani Modrinth.
+- Logowanie Microsoft wymaga posiadania Minecraft Java Edition.
+- Profile offline działają tylko na serwerach dopuszczających tryb offline.

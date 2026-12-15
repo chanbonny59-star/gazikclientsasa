@@ -1,0 +1,5 @@
+GAZIKCLIENT 2.3.0 — EDYTOR HUD
+
+PRAWY SHIFT → HUD-y → Edytuj HUD. Przeciągaj widoczne elementy FPS, koordynaty, Keystrokes, Ping i Armor Status myszką. Pozycje zapisują się w config/gazikclient.json. Dodano przełączniki Ping i Armor Status.
+
+Wgraj zawartość ZIP do repozytorium, uruchom Actions i pobierz artifact GazikClient-Windows-2.3.0. To projekt źródłowy, nie gotowy EXE.

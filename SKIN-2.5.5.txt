@@ -1,0 +1,8 @@
+GazikClient 2.5.5 — prawdziwy skin gracza
+
+- Usunięto narysowaną w CSS atrapę postaci.
+- Dodano przezroczysty render 3D aktualnego skina Minecraft dla nicku konta.
+- Konto Microsoft przekazuje nick i UUID profilu.
+- Profile offline są wyszukiwane po nicku; jeśli nie istnieje opublikowany skin,
+  wyświetla się domyślny Steve.
+- Wymagane jest połączenie z internetem (mc-heads.net).

@@ -1,0 +1,18 @@
+GAZIKCLIENT 2.7.3 — PIERWSZA IMPLEMENTACJA RENDERERÓW 3D
+
+Dodano:
+- Fabric LivingEntityFeatureRendererRegistrationCallback dla PlayerEntityRenderer;
+- GazikCosmeticFeatureRenderer dla Minecraft 1.21.4 / Yarn build.8;
+- geometryczne modele czapki, peleryny, butów i małego towarzysza;
+- kolorowanie elementów na podstawie ID kosmetyku;
+- odczyt wyposażenia z publicznego profilu /v1/player/<nick>;
+- domyślny adres API zgodny z automatycznym lokalnym backendem launchera: 127.0.0.1:18787;
+- białą teksturę bazową do tintowania modeli.
+
+Ograniczenia:
+- To pierwsza implementacja geometrii, nie finalne modele artystyczne.
+- Renderer petów rysuje małego sześciennego towarzysza przy graczu; nie jest to niezależna encja AI.
+- Renderer działa tylko dla graczy widocznych w sesji klienta, którzy mają profil z wyposażeniem na tym samym API.
+- Dla widoczności między różnymi komputerami potrzebny jest wspólny publiczny serwer HTTPS; localhost nie synchronizuje innych komputerów.
+- Każdy klient musi mieć ten mod.
+- Nie oznaczono tego moda jako skompilowanego ani przetestowanego w grze: wymagany build Gradle na GitHub Actions i test w Minecraft 1.21.4.

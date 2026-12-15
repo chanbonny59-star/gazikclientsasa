@@ -1,0 +1,17 @@
+GAZIKCLIENT 2.2.1 — MENU POD PRAWYM SHIFTem
+
+PRAWY SHIFT:
+- otwiera kompaktowe, centralne menu klienta inspirowane przesłanym obrazem;
+- ma przyciski Konfiguracja, HUD-y, Tekst, TAB i Znajomi;
+- HUD-y: FPS, Coordinates, Keystrokes;
+- Tekst: Low Fire, Low Shield, Toggle Sprint.
+
+LEWY SHIFT:
+- otwiera klasyczną listę przełączników modów.
+
+AKTUALIZACJA:
+1. Wgraj całą zawartość folderu GazikClient-2.2.0 z tego ZIP-a do repozytorium GitHub, nadpisując stare pliki.
+2. Uruchom Actions → Build GazikClient for Windows.
+3. Pobierz Artifact GazikClient-Windows-2.2.1 i zainstaluj nowy EXE.
+
+Uwaga: ZIP jest projektem źródłowym do zbudowania w GitHub Actions, a nie gotowym EXE.

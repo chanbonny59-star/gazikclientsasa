@@ -1,0 +1,9 @@
+GAZIKCLIENT 2.4.0
+
+Nowość: automatyczny pakiet optymalizacyjny pobierany podczas builda Windows:
+Sodium, Lithium, FerriteCore, ImmediatelyFast, Entity Culling.
+Wszystkie pliki muszą mieć wersję dla Minecraft 1.21.4 i Fabric.
+Launcher kopiuje osadzone pliki JAR do folderu mods.
+
+Kosmetyki 3D nie zostały jeszcze wdrożone — nie należy traktować ich jako
+dostępnej funkcji tej wersji.

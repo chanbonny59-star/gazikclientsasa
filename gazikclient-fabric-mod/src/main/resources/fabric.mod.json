@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "gazikclient",
+  "version": "2.7.3",
+  "name": "GazikClient",
+  "description": "GazikClient 3D cosmetic feature renderer for hats, capes, boots and companion pets.",
+  "authors": [
+    "GazikClient"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pl.gazikclient.GazikClientMod"
+    ]
+  },
+  "mixins": [
+    "gazikclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,32 @@
+GAZIKCLIENT 2.6.1 — FIRE CLIENT INSPIRED UI
+
+Paczka bazuje na przesłanym GazikClient 2.5.9 i zachowuje istniejący launcher.
+Wprowadzono:
+- odświeżony ciemny wygląd z pomarańczowymi akcentami inspirowany Fire Client;
+- nawigację: Graj, Moje profile, Mody, Szafka, Sklep, Nagroda, Resource packi, Ustawienia;
+- profile uruchomieniowe zapisywane lokalnie: tworzenie, wyszukiwanie, edycja, usuwanie,
+  wybór wersji, RAM i loadera oraz uruchamianie po zalogowaniu;
+- katalog Modrinth z istniejącą obsługą wyszukiwania i instalowania modów, pluginów,
+  resource packów, shaderów i datapacków;
+- szafkę kosmetyków: kategorie, wyposażanie, zdejmowanie, zapis lokalnego zestawu;
+- widok sklepu z informacją o braku aktywnego systemu zakupów;
+- widok nagrody Discord;
+- lokalne notatki znajomych (nie są synchronizowane między graczami).
+
+WERYFIKACJA:
+- node --check src/renderer.js — OK
+- node --check src/main.js — OK
+- node --check src/preload.js — OK
+
+OGRANICZENIA, KTÓRYCH NIE UKRYWAMY:
+- kosmetyki zapisane w szafce są lokalnym wyposażeniem launchera; nie są jeszcze renderowane
+  jako modele 3D na postaciach w Minecraft i nie są synchronizowane wszystkim graczom;
+- Sklep nie wykonuje zakupów — wymaga backendu kont, katalogu i płatności;
+- znajomi są lokalną listą, nie systemem multiplayer;
+- widok nagrody otwiera Discord; przyznanie kosmetyku wymaga rzeczywistej weryfikacji
+  po stronie serwera społeczności;
+- EXE nie został zbudowany ani przetestowany na Windows w tym środowisku.
+
+Do pełnej zgodności z obrazami w zakresie funkcji sieciowych potrzebny jest backend
+GazikClient (konta, przyjaciele, sklep, nagrody, publiczne profile kosmetyków) oraz
+renderer 3D w modzie Fabric 1.21.4.

@@ -1,0 +1,15 @@
+GAZIKCLIENT 2.1.0 — MOD MENU W MINECRAFCIE
+
+Nowość: do projektu dołączono Fabric client mod.
+- RIGHT SHIFT otwiera/zamyka menu GazikClient w Minecraft 1.21.4.
+- Low Fire: wyłącza nakładkę ognia.
+- Low Shield: zmniejsza tarczę w pierwszej osobie.
+- FPS Counter, Coordinates, Keystrokes, Toggle Sprint.
+- Opcje zapisują się w config/gazikclient.json.
+- Launcher automatycznie kopiuje mod do własnego folderu mods przy uruchomieniu Fabric.
+
+WAŻNE:
+- Mod jest przeznaczony dla Minecraft 1.21.4 + Fabric + Fabric API.
+- Mod nie jest ładowany w Vanilla, Forge ani NeoForge.
+- GitHub Actions najpierw buduje mod, a następnie dołącza go do instalatora EXE.
+- Nie testowano jeszcze uruchomienia gry na Windows w tym środowisku.

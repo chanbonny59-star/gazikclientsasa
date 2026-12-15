@@ -1,0 +1,19 @@
+GAZIKCLIENT 2.1.2 — POPRAWKA WIDOCZNOŚCI KLAWISZY
+
+W tej wersji:
+- klawisze menu są rejestrowane w standardowej kategorii Minecraft „Miscellaneous”,
+  dzięki czemu powinny być widoczne w Controls → Key Binds → Miscellaneous;
+- dodano polskie i angielskie nazwy klawiszy;
+- dodano niezależne wykrywanie naciśnięcia lewego/prawego SHIFT jako zabezpieczenie.
+
+WAŻNE — AKTUALIZACJA:
+1. Zastąp pliki w repozytorium całą zawartością tego ZIP-a.
+2. Upewnij się, że .github/workflows/build-windows.yml jest w tej ścieżce.
+3. Uruchom Actions → Build GazikClient for Windows.
+4. Pobierz nowy artifact i zainstaluj nowy EXE.
+5. Uruchom profil Fabric 1.21.4.
+6. Otwórz Options → Controls → Key Binds → Miscellaneous.
+   Szukaj „Otwórz menu GazikClient (Prawy Shift)” i „(Lewy Shift)”.
+
+Jeśli obu pozycji nadal nie ma, oznacza to, że Fabric nie załadował pliku GazikClient-Mod.jar.
+Wtedy potrzebny będzie plik .minecraft/logs/latest.log z komputera, na którym uruchamiasz grę.

@@ -1,0 +1,26 @@
+GAZIKCLIENT 2.7.1 — AUTOMATYCZNE URUCHAMIANIE API
+
+Zmiana:
+- launcher sam uruchamia wbudowany serwer kont i kosmetyków przy starcie;
+- użytkownik nie wpisuje adresu API i nie uruchamia osobno Node.js;
+- adres lokalnego API jest ustawiony automatycznie na 127.0.0.1:18787;
+- serwer zapisuje dane w katalogu użytkownika GazikClient;
+- serwer jest dołączany do paczki Windows jako extraResource;
+- proces serwera kończy się razem z launcherem;
+- poprawiono endpoint GET /v1/me.
+
+Weryfikacja:
+- node --check dla renderer.js, main.js, preload.js i backend/server.js — OK;
+- test endpointu GET /v1/me po rejestracji — HTTP 200;
+- katalog sklepu zwraca 12 kosmetyków.
+
+WAŻNE O SYNCHRONIZACJI:
+Ten automatyczny backend działa lokalnie na komputerze użytkownika. Nie wymaga
+konfiguracji, ale konta i kosmetyki są w tej wersji przechowywane lokalnie.
+Nie synchronizuje danych pomiędzy różnymi komputerami ani graczami.
+Do globalnej synchronizacji jak w Fire Client potrzebny jest wspólny, publiczny
+serwer GazikClient pod domeną HTTPS. Nie da się go zastąpić serwerem localhost.
+Nie wstawiono fikcyjnego adresu chmurowego.
+
+Kosmetyki nadal potrzebują rendererów 3D w modzie Fabric, aby były widoczne na
+postaciach w Minecraft.

@@ -1,0 +1,21 @@
+GAZIKCLIENT 2.5.3 — POPRAWKA MENU POD PRAWYM SHIFTEM
+
+Co zostało poprawione:
+- menu ma szerszy panel, dzięki czemu przyciski nie ściskają się;
+- HUD-y, Tekst i TAB są osobnymi, równymi przyciskami z czytelnymi napisami;
+- przyciski Konfiguracja i Znajomi zajmują pełną szerokość panelu;
+- poprawiono układ i marginesy menu oraz dodano czerwony pasek GazikClient;
+- ustawienia HUD nadal można przeciągać myszką od razu po otwarciu menu;
+- prawy Shift nadal otwiera to menu.
+
+WAŻNE:
+To jest poprawiony KOD ŹRÓDŁOWY moda Fabric, a nie gotowy plik JAR.
+Aby zbudować JAR:
+1. Otwórz repozytorium projektu na GitHub.
+2. Wejdź w Actions.
+3. Uruchom workflow „Build GazikClient Fabric Mod”.
+4. Pobierz artefakt „GazikClient-Mod-1.21.4”.
+5. Włóż plik GazikClient-Mod-2.5.3.jar do folderu mods profilu Fabric 1.21.4.
+6. Usuń starszy GazikClient-Mod.jar, aby nie mieć dwóch wersji moda naraz.
+
+Nie zmieniaj nazwy ani nie zostawiaj jednocześnie dwóch wersji GazikClient w mods.
